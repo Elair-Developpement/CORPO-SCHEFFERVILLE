@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 
 export const Tabs = ({ children }) => {
-  const [activeTab, setActiveTab] = useState(children[0].props.value);
+  const tabs = React.Children.toArray(children).filter(React.isValidElement);
+  const [activeTab, setActiveTab] = useState(() => tabs[0]?.props.value);
 
   const handleClick = (e, newActiveTab) => {
     e.preventDefault();
@@ -13,7 +14,7 @@ export const Tabs = ({ children }) => {
   return (
     <div className="mx-auto">
       <div className="flex border-b border-gray-300">
-        {children.map((child) => (
+        {tabs.map((child) => (
           <button
             key={child.props.value}
             className={`${
@@ -26,7 +27,7 @@ export const Tabs = ({ children }) => {
         ))}
       </div>
       <div className="py-4">
-        {children.map((child) => {
+        {tabs.map((child) => {
           if (child.props.value === activeTab) {
             return <div key={child.props.value}>{child.props.children}</div>;
           }
